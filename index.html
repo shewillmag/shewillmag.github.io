@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHEWILL</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f5f0;--ink:#161514;--mute:#8a857d;--rule:#d9d4cb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",-apple-system,sans-serif;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:52px 24px 64px}
+header{text-align:center;padding-bottom:28px;border-bottom:1px solid var(--ink)}
+.logo{display:block;width:132px;height:132px;margin:0 auto}
+.ig{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.22em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.note{padding:22px 0;border-bottom:1px solid var(--rule);font-family:"Noto Serif KR",serif;font-size:14px;text-align:center;color:#3b3935}
+.search{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:16px 0;font:inherit;font-size:14px;color:var(--ink);outline:none;border-radius:0}
+.search::placeholder{color:var(--mute)}
+.post{padding:26px 0;border-bottom:1px solid var(--rule)}
+.meta{display:flex;justify-content:space-between;font-family:"Cormorant Garamond",serif;font-size:15px;color:var(--mute);letter-spacing:.06em}
+.t{font-family:"Noto Serif KR",serif;font-weight:600;font-size:18px;line-height:1.5;margin:8px 0 12px;word-break:keep-all}
+.kw{font-size:13px;color:#3b3935}
+.kw small{font-size:10px;letter-spacing:.2em;color:var(--mute);margin-right:8px}
+.kw b{font-weight:500;border-bottom:1px solid var(--ink)}
+.links{margin-top:14px}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:13px}
+.links a i{font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--mute);flex:none;padding-top:2px}
+.links a span{flex:1}
+.links a:after{content:"↗";color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:40px 0;font-family:"Noto Serif KR",serif}
+.doc .body{white-space:pre-wrap;font-size:15px;line-height:1.85;margin-top:22px;word-break:keep-all;overflow-wrap:anywhere}
+.doc .links{margin-top:26px}
+.back{display:block;text-align:center;margin-top:28px;font-size:11px;letter-spacing:.2em;color:var(--ink);text-decoration:none}
+footer{margin-top:40px;text-align:center;font-family:"Cormorant Garamond",serif;color:var(--mute);letter-spacing:.2em;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.png" alt="SHEWILL">
+    <a class="ig" href="https://www.instagram.com/shewill.mag/">INSTAGRAM</a>
+  </header>
+  <p class="note">게시물 댓글에 키워드를 남기면<br>정리한 자료를 DM으로 보내 드려요.</p>
+  <input class="search" id="q" placeholder="키워드, 책 이름으로 찾기">
+  <div id="list"><div class="empty">…</div></div>
+  <footer>SHEWILL</footer>
+</div>
+<script>
+(async function(){
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const list=document.getElementById('list');
+  let d;
+  try{d=await (await fetch('links.json?v='+Date.now(),{cache:'no-store'})).json();}catch(e){list.innerHTML='<div class="empty">잠시 뒤 다시 열어 주세요.</div>';return;}
+  const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+  const all=new URLSearchParams(location.search).has('all');
+  const no=parseInt(new URLSearchParams(location.search).get('no'),10);
+  const it=d.issues.find(x=>x.no===no);
+  if(it){
+    const clean=s=>s.replace(/[\p{Extended_Pictographic}️]/gu,'').trim();
+    document.title=(it.gift||clean(it.title))+' · SHEWILL';
+    document.querySelector('.note').remove();document.getElementById('q').remove();
+    list.innerHTML='<article class="post doc"><div class="meta"><span>No. '+it.no+'</span><span>'+esc(it.date.slice(5).replace('-','.'))+'</span></div><h2 class="t">'+esc(clean(it.title))+'</h2>'+(it.gift?'<p class="kw"><small>FOR YOU</small><b>'+esc(it.gift)+'</b></p>':'')+'<div class="body">'+esc(it.body)+'</div>'+(it.items.length?'<div class="links">'+it.items.map(i=>'<a href="'+esc(i.url)+'" target="_blank" rel="noopener'+(i.aff?' sponsored':'')+'"><i>'+(i.type==='책'?'BOOK':'TALK')+'</i><span>'+esc(i.label)+'</span></a>').join('')+'</div>':'')+'</article><a class="back" href="./">다른 글 보기</a>';
+    return;
+  }
+  const open=d.issues.filter(x=>all||x.date<=today).sort((a,b)=>b.date.localeCompare(a.date)||b.no-a.no);
+  const draw=q=>{
+    const r=open.filter(x=>!q||(x.title+x.keyword+x.gift+x.items.map(i=>i.label).join(' ')).includes(q));
+    list.innerHTML=r.length?r.map(x=>'<article class="post"><div class="meta"><span>No. '+x.no+'</span><span>'+esc(x.date.slice(5).replace('-','.'))+'</span></div><h2 class="t">'+esc(x.title.replace(/[\p{Extended_Pictographic}️]/gu,'').trim())+'</h2>'+(x.keyword?'<p class="kw"><small>COMMENT</small><b>'+esc(x.keyword)+'</b> — '+esc(x.gift||'자료')+'</p>':'')+(x.items.length?'<div class="links">'+x.items.map(i=>'<a href="'+esc(i.url)+'" target="_blank" rel="noopener'+(i.aff?' sponsored':'')+'"><i>'+(i.type==='책'?'BOOK':'TALK')+'</i><span>'+esc(i.label)+'</span></a>').join('')+'</div>':'')+'</article>').join(''):'<div class="empty">'+(open.length?'찾는 글이 없어요.':'곧 첫 글이 올라와요.')+'</div>';
+  };
+  draw('');
+  document.getElementById('q').addEventListener('input',e=>draw(e.target.value.trim()));
+})();
+</script>
+</body>
+</html>
