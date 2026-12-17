@@ -60,15 +60,6 @@
    "items": []
   },
   {
-   "no": 106,
-   "date": "2026-12-19",
-   "kind": "릴스",
-   "title": "강의 0건, 직원 20명. 그때 김미경이 한 일 📚",
-   "keyword": "리부트",
-   "gift": "김미경의 리부트 4가지 공식 정리본",
-   "items": []
-  },
-  {
    "no": 146,
    "date": "2026-12-19",
    "kind": "캐러셀",
@@ -402,28 +393,6 @@
    "items": []
   },
   {
-   "no": 149,
-   "date": "2027-01-13",
-   "kind": "릴스",
-   "title": "AI가 내 얼굴을 못 알아봤다 흰 마스크를 쓰기 전까지",
-   "keyword": "AI",
-   "gift": "조이 부올라미니 더 보기",
-   "items": [
-    {
-     "type": "강연",
-     "label": "How I",
-     "url": "https://www.ted.com/search?q=How%20I",
-     "aff": false
-    },
-    {
-     "type": "책",
-     "label": "Unmasking AI",
-     "url": "https://search.kyobobook.co.kr/search?keyword=Unmasking%20AI",
-     "aff": false
-    }
-   ]
-  },
-  {
    "no": 293,
    "date": "2027-01-13",
    "kind": "캐러셀",
@@ -588,28 +557,6 @@
    "keyword": "쉬윌",
    "gift": "5권 한 줄 요약",
    "items": []
-  },
-  {
-   "no": 169,
-   "date": "2027-01-22",
-   "kind": "릴스",
-   "title": "AI에게 세상 보는 법을 가르친 여자",
-   "keyword": "이미지넷",
-   "gift": "AI 처음 공부 순서",
-   "items": [
-    {
-     "type": "책",
-     "label": "The Worlds I See",
-     "url": "https://search.kyobobook.co.kr/search?keyword=The%20Worlds%20I%20See",
-     "aff": false
-    },
-    {
-     "type": "강연",
-     "label": "How we teach computers to understand pictures",
-     "url": "https://www.ted.com/search?q=How%20we%20teach%20computers%20to%20understand%20pictures",
-     "aff": false
-    }
-   ]
   },
   {
    "no": 180,
@@ -1562,28 +1509,6 @@
      "type": "강연",
      "label": "Why AI Is Incredibly Smart and Shockingly Stupid",
      "url": "https://www.ted.com/search?q=Why%20AI%20Is%20Incredibly%20Smart%20and%20Shockingly%20Stupid",
-     "aff": false
-    }
-   ]
-  },
-  {
-   "no": 167,
-   "date": "2027-03-07",
-   "kind": "릴스",
-   "title": "회의실에서 테이블에 앉으세요",
-   "keyword": "테이블",
-   "gift": "회의실 3원칙",
-   "items": [
-    {
-     "type": "강연",
-     "label": "Why we have too few women leaders",
-     "url": "https://www.ted.com/search?q=Why%20we%20have%20too%20few%20women%20leaders",
-     "aff": false
-    },
-    {
-     "type": "책",
-     "label": "린 인",
-     "url": "https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EC%9D%B8",
      "aff": false
     }
    ]
