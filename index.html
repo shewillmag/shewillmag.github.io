@@ -58,18 +58,20 @@ footer{margin-top:40px;text-align:center;font-family:"Cormorant Garamond",serif;
   const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
   const all=new URLSearchParams(location.search).has('all');
   const no=parseInt(new URLSearchParams(location.search).get('no'),10);
+  // 보이는 번호 = 올라간 순서(1, 2, 3…). 주소 ?no= 는 안쪽 호수 그대로(DM 링크용)
+  const seq={};[...d.issues].sort((a,b)=>a.date.localeCompare(b.date)||(a.kind==='릴스')-(b.kind==='릴스')||a.no-b.no).forEach((x,i)=>seq[x.no]=i+1);
   const it=d.issues.find(x=>x.no===no);
   if(it){
     const clean=s=>s.replace(/[\p{Extended_Pictographic}️]/gu,'').trim();
     document.title=(it.gift||clean(it.title))+' · SHEWILL';
     document.querySelector('.note').remove();document.getElementById('q').remove();
-    list.innerHTML='<article class="post doc"><div class="meta"><span>No. '+it.no+'</span><span>'+esc(it.date.slice(5).replace('-','.'))+'</span></div><h2 class="t">'+esc(clean(it.title))+'</h2>'+(it.gift?'<p class="kw"><small>FOR YOU</small><b>'+esc(it.gift)+'</b></p>':'')+'<div class="body">'+esc(it.body)+'</div>'+(it.items.length?'<div class="links">'+it.items.map(i=>'<a href="'+esc(i.url)+'" target="_blank" rel="noopener'+(i.aff?' sponsored':'')+'"><i>'+(i.type==='책'?'BOOK':'TALK')+'</i><span>'+esc(i.label)+'</span></a>').join('')+'</div>':'')+'</article><a class="back" href="./">다른 글 보기</a>';
+    list.innerHTML='<article class="post doc"><div class="meta"><span>No. '+seq[it.no]+'</span><span>'+esc(it.date.slice(5).replace('-','.'))+'</span></div><h2 class="t">'+esc(clean(it.title))+'</h2>'+(it.gift?'<p class="kw"><small>FOR YOU</small><b>'+esc(it.gift)+'</b></p>':'')+'<div class="body">'+esc(it.body)+'</div>'+(it.items.length?'<div class="links">'+it.items.map(i=>'<a href="'+esc(i.url)+'" target="_blank" rel="noopener'+(i.aff?' sponsored':'')+'"><i>'+(i.type==='책'?'BOOK':'TALK')+'</i><span>'+esc(i.label)+'</span></a>').join('')+'</div>':'')+'</article><a class="back" href="./">다른 글 보기</a>';
     return;
   }
   const open=d.issues.filter(x=>all||x.date<=today).sort((a,b)=>b.date.localeCompare(a.date)||b.no-a.no);
   const draw=q=>{
     const r=open.filter(x=>!q||(x.title+x.keyword+x.gift+x.items.map(i=>i.label).join(' ')).includes(q));
-    list.innerHTML=r.length?r.map(x=>'<article class="post"><div class="meta"><span>No. '+x.no+'</span><span>'+esc(x.date.slice(5).replace('-','.'))+'</span></div><h2 class="t">'+esc(x.title.replace(/[\p{Extended_Pictographic}️]/gu,'').trim())+'</h2>'+(x.keyword?'<p class="kw"><small>COMMENT</small><b>'+esc(x.keyword)+'</b> — '+esc(x.gift||'자료')+'</p>':'')+(x.items.length?'<div class="links">'+x.items.map(i=>'<a href="'+esc(i.url)+'" target="_blank" rel="noopener'+(i.aff?' sponsored':'')+'"><i>'+(i.type==='책'?'BOOK':'TALK')+'</i><span>'+esc(i.label)+'</span></a>').join('')+'</div>':'')+'</article>').join(''):'<div class="empty">'+(open.length?'찾는 글이 없어요.':'곧 첫 글이 올라와요.')+'</div>';
+    list.innerHTML=r.length?r.map(x=>'<article class="post"><div class="meta"><span>No. '+seq[x.no]+'</span><span>'+esc(x.date.slice(5).replace('-','.'))+'</span></div><h2 class="t">'+esc(x.title.replace(/[\p{Extended_Pictographic}️]/gu,'').trim())+'</h2>'+(x.keyword?'<p class="kw"><small>COMMENT</small><b>'+esc(x.keyword)+'</b> — '+esc(x.gift||'자료')+'</p>':'')+(x.items.length?'<div class="links">'+x.items.map(i=>'<a href="'+esc(i.url)+'" target="_blank" rel="noopener'+(i.aff?' sponsored':'')+'"><i>'+(i.type==='책'?'BOOK':'TALK')+'</i><span>'+esc(i.label)+'</span></a>').join('')+'</div>':'')+'</article>').join(''):'<div class="empty">'+(open.length?'찾는 글이 없어요.':'곧 첫 글이 올라와요.')+'</div>';
   };
   draw('');
   document.getElementById('q').addEventListener('input',e=>draw(e.target.value.trim()));
