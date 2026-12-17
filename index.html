@@ -57,11 +57,12 @@ footer{margin-top:40px;text-align:center;font-family:"Cormorant Garamond",serif;
   try{d=await (await fetch('links.json?v='+Date.now(),{cache:'no-store'})).json();}catch(e){list.innerHTML='<div class="empty">잠시 뒤 다시 열어 주세요.</div>';return;}
   const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
   const all=new URLSearchParams(location.search).has('all');
-  const no=parseInt(new URLSearchParams(location.search).get('no'),10);
-  // 보이는 번호 = 올라간 순서(1, 2, 3…). 주소 ?no= 는 안쪽 호수 그대로(DM 링크용)
+  // 보이는 번호 = 올라간 순서(1, 2, 3…). 정리본은 DM으로 받은 ?k=토큰 주소로만 열림(번호 주소 ?no= 는 안 열림)
   const seq={};[...d.issues].sort((a,b)=>a.date.localeCompare(b.date)||(a.kind==='릴스')-(b.kind==='릴스')||a.no-b.no).forEach((x,i)=>seq[x.no]=i+1);
-  const it=d.issues.find(x=>x.no===no);
-  if(it){
+  const k=new URLSearchParams(location.search).get('k');
+  let it=null;
+  if(k&&/^[A-Za-z0-9_-]{8,40}$/.test(k)){try{it=await (await fetch('g/'+k+'.json',{cache:'no-store'})).json();}catch(e){it=null;}}
+  if(it&&it.body){
     const clean=s=>s.replace(/[\p{Extended_Pictographic}️]/gu,'').trim();
     document.title=(it.gift||clean(it.title))+' · SHEWILL';
     document.querySelector('.note').remove();document.getElementById('q').remove();

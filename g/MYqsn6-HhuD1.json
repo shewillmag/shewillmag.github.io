@@ -1,0 +1,23 @@
+{
+ "no": 169,
+ "date": "2027-01-22",
+ "kind": "릴스",
+ "title": "AI에게 세상 보는 법을 가르친 여자",
+ "keyword": "이미지넷",
+ "gift": "AI 처음 공부 순서",
+ "items": [
+  {
+   "type": "책",
+   "label": "The Worlds I See",
+   "url": "https://search.kyobobook.co.kr/search?keyword=The%20Worlds%20I%20See",
+   "aff": false
+  },
+  {
+   "type": "강연",
+   "label": "How we teach computers to understand pictures",
+   "url": "https://www.ted.com/search?q=How%20we%20teach%20computers%20to%20understand%20pictures",
+   "aff": false
+  }
+ ],
+ "body": "📍 페이페이 리는요\n스탠퍼드 교수예요. 열다섯 살에 미국으로 이민 와서, 대학 시절 부모님과 세탁소를 운영했어요.\n모두가 알고리즘을 볼 때 그는 '데이터'를 봤어요. 그렇게 만든 1,500만 장의 사진 모음 '이미지넷'은 지금 AI가 사진을 알아보는 기술의 출발점이 됐어요.\n\"먼저 가르치고, 그다음엔 기계가 우리를 돕는다.\"\n\n1️⃣ 페이페이 리의 책 'The Worlds I See' 읽기\n👉 기술 책이 아니라 이민자 딸이 과학자가 되는 이야기라 문과생도 술술 읽혀요.\n\n2️⃣ 내 일에서 '사진·글 분류' 같은 반복 일 하나 찾기\n👉 예) 받은 문의를 종류별로 나누기, 상품 사진에 설명 붙이기\n\n3️⃣ 챗봇에 그 일을 시켜 보고 결과 고치기\n👉 예) \"아래 문의 10개를 '배송·교환·상품 질문'으로 나눠 줘\"\n👉 틀린 건 고쳐 주고, 다음엔 예시를 같이 줘요. 이게 바로 'AI 가르치기'예요.\n\n💡 페이페이 리에게서 배울 것\n· 다들 같은 걸 볼 때, 다른 걸 보는 눈\n· 좋은 결과는 좋은 데이터(예시)에서 나와요\n\n📝 오늘 해 볼 것\n□ 내 일 중 반복 분류 일 하나 적기\n□ 예시 3개와 함께 AI에게 맡겨 보기\n\n📺 더 보고 싶다면 TED 'How we teach computers to understand pictures' (페이페이 리)\n\n맡겨 본 일을 답장으로 알려 주세요 💛"
+}
